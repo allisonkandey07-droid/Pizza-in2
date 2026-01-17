@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizza In - Menu Ultra Pro</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style type="text/css" id="dcoder_stylesheet">body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #4B0082; /* violet profond */
+  color: #FFF;
+}
+
+header {
+  text-align: center;
+  padding: 20px 0;
+  font-size: 28px;
+  font-weight: bold;
+  background-color: #3A0066; /* violet foncé */
+  color: #7CFC00; /* vert basilic */
+}
+
+#pageGarde {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#connexion input {
+  margin: 5px 0;
+  padding: 10px;
+  width: 80%;
+  border-radius: 8px;
+  border: 1px solid #FFD700; /* jaune doré */
+  background-color: rgba(255,255,255,0.1);
+  color: #FFF;
+}
+
+#connexion button {
+  margin-top: 10px;
+  background-color: #FFD700; /* jaune doré */
+  color: #4B0082;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#connexion button:hover {
+  background-color: #FFC107;
+  color: #3A0066;
+}
+
+#cataloguesNav {
+  display: flex;
+  justify-content: space-around;
+  margin: 10px 0;
+}
+
+#cataloguesNav button {
+  background-color: #FFD700;
+  color: #4B0082;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#cataloguesNav button:hover {
+  background-color: #FFC107;
+  color: #3A0066;
+}
+
+#menuScroll {
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+section {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 15px;
+  background-color: rgba(255,255,255,0.05);
+}
+
+.plat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 12px;
+  background-color: rgba(255,255,255,0.1);
+  margin: 8px 0;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.plat img {
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+  margin-right: 10px;
+}
+
+.plat:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+.plat button {
+  background-color: #FFD700;
+  color: #4B0082;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.plat button:hover {
+  background-color: #FFC107;
+  color: #3A0066;
+}
+
+/* PANIER NORMAL */
+#panierSection {
+  margin: 10px;
+  padding: 10px;
+  background-color: rgba(255,255,255,0.1);
+  border-radius: 12px;
+}
+
+#panierSection input {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 8px;
+  border: 1px solid #FFD700;
+  background-color: rgba(255,255,255,0.1);
+  color: #FFF;
+}
+
+#panierSection button {
+  width: 100%;
+  padding: 10px;
+  background-color: #FFD700;
+  color: #4B0082;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+#panierSection button:hover {
+  background-color: #FFC107;
+  color: #3A0066;
+}
+
+#historique ul {
+  list-style: none;
+  padding: 0;
+}
+
+#historique li {
+  margin-bottom: 5px;
+  background-color: rgba(255,255,255,0.05);
+  padding: 5px;
+  border-radius: 5px;
+}
+
+#appel button {
+  width: 100%;
+  padding: 10px;
+  background-color: #7CFC00; /* vert basilic */
+  color: #4B0082;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+#appel button:hover {
+  background-color: #32CD32;
+  color: #3A0066;
+}</style></head>
+<body>
+
+<!-- PAGE DE GARDE / CONNEXION -->
+<div id="pageGarde">
+  <header>Bienvenue à Pizza In</header>
+  <section id="connexion">
+    <h2>Connexion / Inscription</h2>
+    <input type="text" id="nom" placeholder="Nom complet">
+    <input type="text" id="tel" placeholder="Téléphone">
+    <input type="password" id="mdp" placeholder="Mot de passe">
+    <button id="btnValider" type="button">Valider</button>
+  </section>
+</div>
+
+<!-- MENU PRINCIPAL -->
+<div id="menuPrincipal">
+
+  <header>Pizza In - Menu</header>
+
+  <!-- Boutons de navigation catalogues -->
+  <div id="cataloguesNav">
+    <button onclick="afficherCatalogue('menuPizzas')">Pizzas</button>
+    <button onclick="afficherCatalogue('menuBoissons')">Boissons</button>
+    <button onclick="afficherCatalogue('autresPlats')">Autres plats / Desserts</button>
+  </div>
+
+  <!-- PROMOTIONS -->
+  <section id="promo">
+    <h2>Promotions</h2>
+    <p>Jeudi Double Délice : 1 pizza achetée = 1 offerte</p>
+    <p>Vendredi Trio : 3 pizzas moyennes = 38 000 FC</p>
+  </section>
+
+  <!-- MENU SCROLLABLE -->
+  <div id="menuScroll">
+
+    <!-- PIZZAS -->
+    <section id="menuPizzas">
+      <h2>Pizzas</h2>
+      <div class="plat" onclick="animationPlat(this)">
+        <img src="https://cdn.pixabay.com/photo/2017/12/09/08/18/pizza-3007395_1280.jpg" alt="Pizza moyenne + boisson">
+        <span>Pizza moyenne + boisson - 22 500 FC</span>
+        <button onclick="ajouterPanier('Pizza moyenne + boisson', 22500)">Ajouter</button>
+      </div>
+      <div class="plat" onclick="animationPlat(this)">
+        <img src="https://cdn.pixabay.com/photo/2014/04/22/02/56/pizza-329523_1280.jpg" alt="2 pizzas moyennes">
+        <span>2 pizzas moyennes - 26 000 FC</span>
+        <button onclick="ajouterPanier('2 pizzas moyennes', 26000)">Ajouter</button>
+      </div>
+      <div class="plat" onclick="animationPlat(this)">
+        <img src="https://cdn.pixabay.com/photo/2015/04/08/13/13/pizza-712665_1280.jpg" alt="2 pizzas grandes">
+        <span>2 pizzas grandes - 41 000 FC</span>
+        <button onclick="ajouterPanier('2 pizzas grandes', 41000)">Ajouter</button>
+      </div>
+      <div class="plat" onclick="animationPlat(this)">
+        <img src="https://cdn.pixabay.com/photo/2017/12/09/08/18/pizza-3007395_1280.jpg" alt="Trio de pizzas moyennes">
+        <span>Trio de pizzas moyennes (Vendredi) - 38 000 FC</span>
+        <button onclick="ajouterPanier('Trio de pizzas moyennes', 38000)">Ajouter</button>
+      </div>
+    </section>
+
+    <!-- BOISSONS -->
+    <section id="menuBoissons">
+      <h2>Boissons</h2>
+      <div class="plat" onclick="animationPlat(this)">
+        <img src="https://cdn.pixabay.com/photo/2016/03/05/19/02/cola-1237303_1280.jpg" alt="Coca-Cola 33cl">
+        <span>Coca-Cola (canette 33cl) - 2 000 FC</span>
+        <button onclick="ajouterPanier('Coca-Cola 33cl', 2000)">Ajouter</button>
+      </div>
+      <div class="plat" onclick="animationPlat(this)">
+        <img src="https://cdn.pixabay.com/photo/2016/03/05/19/02/cola-1237303_1280.jpg" alt="Coca-Cola 50cl">
+        <span>Coca-Cola (bouteille 50cl) - 2 500 FC</span>
+        <button onclick="ajouterPanier('Coca-Cola 50cl', 2500)">Ajouter</button>
+      </div>
+      <div class="plat" onclick="animationPlat(this)">
+        <img src="https://cdn.pixabay.com/photo/2014/04/05/11/39/fanta-316959_1280.jpg" alt="Fanta 33cl">
+        <span>Fanta (canette 33cl) - 2 000 FC</span>
+        <button onclick="ajouterPanier('Fanta 33cl', 2000)">Ajouter</button>
+      </div>
+      <div class="plat" onclick="animationPlat(this)">
+        <img src="https://cdn.pixabay.com/photo/2016/03/05/19/02/cola-1237303_1280.jpg" alt="Sprite 33cl">
+        <span>Sprite (canette 33cl) - 2 000 FC</span>
+        <button onclick="ajouterPanier('Sprite 33cl', 2000)">Ajouter</button>
+      </div>
+      <div class="plat" onclick="animationPlat(this)">
+        <img src="https://cdn.pixabay.com/photo/2016/03/05/19/02/cola-1237303_1280.jpg" alt="Eau minérale 50cl">
+        <span>Eau minérale (50cl) - 1 500 FC</span>
+        <button onclick="ajouterPanier('Eau minérale 50cl', 1500)">Ajouter</button>
+      </div>
+    </section>
+
+    <!-- AUTRES PLATS / DESSERTS -->
+    <section id="autresPlats">
+      <h2>Autres plats / Desserts</h2>
+      <div class="plat" onclick="animationPlat(this)">
+        <img src="https://cdn.pixabay.com/photo/2017/01/22/19/18/soup-2002585_1280.jpg" alt="Soupe pomme de terre">
+        <span>Soupe pomme de terre - 3 000 FC</span>
+        <button onclick="ajouterPanier('Soupe pomme de terre', 3000)">Ajouter</button>
+      </div>
+      <div class="plat" onclick="animationPlat(this)">
+        <img src="https://cdn.pixabay.com/photo/2017/01/22/19/18/soup-2002585_1280.jpg" alt="Soupe potimarron">
+        <span>Soupe potimarron - 3 000 FC</span>
+        <button onclick="ajouterPanier('Soupe potimarron', 3000)">Ajouter</button>
+      </div>
+      <div class="plat" onclick="animationPlat(this)">
+        <img src="https://cdn.pixabay.com/photo/2018/06/18/16/05/salad-3486032_1280.jpg" alt="Salade mixte">
+        <span>Salade mixte - 4 000 FC</span>
+        <button onclick="ajouterPanier('Salade mixte', 4000)">Ajouter</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- PANIER SIMPLE -->
+  <section id="panierSection">
+    <h2>Panier</h2>
+    <ul id="listePanier"></ul>
+    <p>Frais livraison : 2 500 FC</p>
+    <p>Total : <span id="total">0</span> FC</p>
+    <input type="text" id="adresse" placeholder="Adresse de livraison">
+    <button onclick="payer()">Payer Orange Money</button>
+  </section>
+
+  <!-- HISTORIQUE -->
+  <section id="historique">
+    <h2>Historique des commandes</h2>
+    <ul id="listeHistorique"></ul>
+  </section>
+
+  <!-- APPEL -->
+  <section id="appel">
+    <button onclick="appelerPizzaIn()">Appeler Pizza In</button>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+
+<script type="text/javascript" id="dcoder_script">let utilisateurs = {};
+let utilisateurConnecte = null;
+let panier = [];
+const fraisLivraison = 2500;
+
+window.onload = function() {
+    document.getElementById('menuPrincipal').style.display = 'none';
+    afficherCatalogue('menuPizzas');
+
+    document.getElementById('btnValider').addEventListener('click', function(e){
+        e.preventDefault();
+        validerIdentite();
+    });
+}
+
+// Connexion / page de garde
+function validerIdentite(){
+    const nom = document.getElementById('nom').value;
+    const tel = document.getElementById('tel').value;
+    const mdp = document.getElementById('mdp').value;
+
+    if(!nom || !tel || !mdp){
+        alert("Remplis tous les champs !");
+        return;
+    }
+
+    utilisateurs[tel] = {nom: nom, mdp: mdp};
+    utilisateurConnecte = tel;
+
+    alert("Identité validée : " + nom);
+    document.getElementById('pageGarde').style.display = 'none';
+    document.getElementById('menuPrincipal').style.display = 'block';
+    updatePanier();
+}
+
+// Changer de catalogue
+function afficherCatalogue(id){
+    document.getElementById('menuPizzas').style.display = 'none';
+    document.getElementById('menuBoissons').style.display = 'none';
+    document.getElementById('autresPlats').style.display = 'none';
+    document.getElementById(id).style.display = 'block';
+}
+
+// Ajouter au panier
+function ajouterPanier(nom, prix){
+    panier.push({nom: nom, prix: prix});
+    alert(nom + " ajouté au panier !");
+    updatePanier();
+}
+
+// Mettre à jour le panier
+function updatePanier(){
+    const liste = document.getElementById('listePanier');
+    liste.innerHTML = "";
+    let total = 0;
+
+    panier.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item.nom + " - " + item.prix + " FC";
+        liste.appendChild(li);
+        total += item.prix;
+    });
+
+    total += fraisLivraison;
+    document.getElementById('total').textContent = total;
+}
+
+// Payer via Orange Money
+function payer(){
+    const adresse = document.getElementById('adresse').value;
+    if(!adresse){
+        alert("Indique ton adresse !");
+        return;
+    }
+    if(panier.length === 0){
+        alert("Le panier est vide !");
+        return;
+    }
+
+    alert("Commande validée !\nPaiement via Orange Money +243844323323\nTotal : " + document.getElementById('total').textContent + " FC\nAdresse : " + adresse);
+
+    const historique = document.getElementById('listeHistorique');
+    const li = document.createElement('li');
+    li.textContent = "Client: " + utilisateurs[utilisateurConnecte].nom + " | Total: " + document.getElementById('total').textContent + " FC | Adresse: " + adresse;
+    historique.appendChild(li);
+
+    panier = [];
+    updatePanier();
+    document.getElementById('adresse').value = "";
+}
+
+// Appeler Pizza In
+function appelerPizzaIn(){
+    window.open("tel:+243844323323");
+}
+
+// Animation sur plat
+function animationPlat(element){
+    element.style.transform = "scale(1.05)";
+    element.style.transition = "transform 0.3s";
+    setTimeout(() => { element.style.transform = "scale(1)"; }, 300);
+}</script></body></html>
